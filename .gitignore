@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.ruff_cache/
+.rumdl_cache/
+.DS_Store
+sorties/
