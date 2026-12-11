@@ -19,4 +19,4 @@ COPY . .
 
 EXPOSE 8000
 
-CMD ["uv", "run", "--env-file", ".env.example", "uvicorn", "api:app", "--reload", "--host", "127.0.0.1", "--port", "8000"]
+CMD ["uv", "run", "uvicorn", "api:app", "--reload", "--host", "127.0.0.1", "--port", "8000"]
