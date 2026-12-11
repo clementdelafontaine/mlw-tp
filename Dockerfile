@@ -1,14 +1,22 @@
 FROM python:3.12-slim
 
-ENV PYTHONDONTWRITEBYTECODE=1 \
-	PYTHONUNBUFFERED=1
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
 WORKDIR /app
 
-COPY pyproject.toml uv.lock ./
-RUN pip install --no-cache-dir uv && uv sync --frozen --no-dev
+ENV PYTHONDONTWRITEBYTECODE=1 \
+	PYTHONUNBUFFERED=1
+
+RUN uv pip install --system \
+	jupyterlab \
+	numpy \
+	pandas \
+	matplotlib \
+	seaborn \
+	scikit-learn
 
 COPY . .
-ENV PATH="/app/.venv/bin:$PATH"
 
-CMD ["python", "main.py"]
+EXPOSE 8000
+
+CMD ["uv", "run", "--env-file", ".env.example", "uvicorn", "api:app", "--reload", "--host", "127.0.0.1", "--port", "8000"]
